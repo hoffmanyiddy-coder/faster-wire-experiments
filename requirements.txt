@@ -1,4 +1,4 @@
-# only needed for wire/combine.py; everything else is plain Python 3
+# only needed for wire/combine.py and superconducting/everything.py; everything else is plain Python 3
 numpy
 scipy
 scikit-commpy
