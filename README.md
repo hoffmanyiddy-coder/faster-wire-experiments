@@ -6,10 +6,10 @@ code here, and each folder spells out its limits.
 
 | Folder | What's in it |
 |---|---|
-| [`wire/`](wire/) | 15 Python scripts: compression, multi-level pulses (strength and timing), colors, whole-word dictionaries, reflection tricks (checksums, echo cancelling, phase, polarization), and a full end-to-end chain. Start with [`wire/SUMMARY.md`](wire/SUMMARY.md). |
+| [`wire/`](wire/) | 16 Python scripts: compression, multi-level pulses (strength and timing), colors, whole-word dictionaries, reflection tricks (checksums, echo cancelling, phase, polarization), a full end-to-end chain, and a comparison against open-source compressors (Brotli, Zstandard) and the CommPy signal toolkit. Start with [`wire/SUMMARY.md`](wire/SUMMARY.md). |
 | [`robot/`](robot/) | A warehouse robot driven by a 512-entry rule table, the same table compiled to a 40-gate Verilog chip, and a comparison with a route planner on top. |
 
-**Requirements:** Python 3 (no packages). The chip test uses Icarus Verilog; gate counts use Yosys.
+**Requirements:** Python 3, no packages, except `wire/combine.py`, which compares against open-source tools (`pip install -r requirements.txt`). The chip test uses Icarus Verilog; gate counts use Yosys.
 
 ## The honest headline
 

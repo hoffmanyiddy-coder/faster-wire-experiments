@@ -43,6 +43,7 @@ Test input: a 200×200 line drawing = 40,000 dots, ~2.2% ink (sparse, like real 
 | + run-length compression | 1.8× smaller |
 | + 3-bit pulses (strength × timing) | **7,282 pulses** |
 | **Total** | **5.5× fewer pulses, lossless (exact round-trip verified)** |
+| **With a real compressor instead** (Brotli, `combine.py`) | **1,187 pulses: 33.7× fewer, lossless** |
 
 ### How far one pulse can safely go (at a fixed noise level of 0.08)
 
@@ -100,11 +101,22 @@ Real deployed fiber reaches ~32 Tb/s (C-band) and ~64 Tb/s (C+L) per fiber, ~120
 
 The checksum-and-resend wins; adding a full copy on top only wastes pulses. Thick (multipath) fiber smears pulses at the fastest rate tested (27% wrong) while thin single-path fiber stays clean, which is why long links use single-mode fiber. Further reflection-related tricks tested: echo cancelling lets both ends share one wire at once (52% → 0% wrong, 2× duplex); phase and two polarizations raise brightness-only 2 bits to 8 correct bits/pulse at noise 0.04. All are established practice (Ethernet echo cancellation, coherent dual-polarization QAM); mirror-based optical switches and modulating retroreflectors were described but not simulated.
 
+## Combined with open-source tools (`combine.py`)
+
+| test | result |
+|---|---|
+| drawing (40,000 bits): lazy run-length / zlib / lzma / Zstandard / **Brotli** | 1.8× / 7.4× / 10.2× / 10.8× / **11.2×** smaller |
+| drawing, Brotli + 3-bit pulses | **1,187 pulses, 33.7× fewer than plain on/off** (was 5.5×) |
+| real English text (`sample_text.txt`, an early snapshot of this summary, 1,542 words): word dictionary* / Brotli / zlib | **3.1×** / 2.6× / 2.1× smaller |
+| 4 strengths × 4 lengths at noise 0.08 (= 16-QAM): this project / CommPy / textbook formula | 5.6% / 5.5% / 5.5% misread |
+
+*Best case: assumes every word is already in a shared 32,768-word dictionary. Real text has names, numbers and typos that need a fallback, so the real figure is lower. The CommPy and textbook match is an independent check that the simple simulations in this folder are sound.
+
 ## The honest limits (please poke at these)
 
 - **Noise is the enemy.** More levels/slots sit closer together, so noise and clock jitter confuse them. The numbers above are at one assumed noise level (0.08); the sweet spot moves with the real channel. Characterize the actual channel first.
 - **Greed backfires — tested.** Grabbing 6 bits/pulse and fixing errors with a simple 3× repeat-vote netted only ~2 effective bits/pulse — *worse* than just sending a clean 3-bit pulse. A reliable modest pulse beats a crammed broken one. (A proper ECC like Reed–Solomon would do better than naive repetition — worth evaluating, but it won't rescue a symbol that's wrong >50% of the time.)
-- **The 1.8× compression is deliberately lazy.** It stores every run-length in a fixed 16 bits. A real variable-length encoding (or anything standard) should hit 5–10× on sparse drawings, pushing the *total* toward 15–30× — but I did not want to quote a best case I hadn't measured. The 5.5× is the honest measured number for the simple version.
+- **The 1.8× compression is deliberately lazy.** It stores every run-length in a fixed 16 bits. Now measured with real open-source compressors (`combine.py`): zlib 7.4×, lzma 10.2×, Zstandard 10.8×, Brotli 11.2× on the same drawing, which takes the total from 5.5× to **33.7× fewer pulses**.
 
 ## What's genuinely novel vs. known
 
@@ -112,7 +124,7 @@ Nothing here breaks new physics — multi-level signaling, pulse timing, and run
 
 ## Suggested next steps
 
-1. Replace the lazy run-length encoder with a real entropy coder; re-measure total gain.
+1. ~~Replace the lazy run-length encoder with a real entropy coder; re-measure total gain.~~ Done in `combine.py`: 33.7× total.
 2. Measure the actual channel (real noise + jitter), then pick levels/slots from a measured error target instead of the assumed 0.08.
 3. Compare against existing PAM-4 + FEC baselines — is the sparse-data stacking actually a win over what's already shipping, and where?
 

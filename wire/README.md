@@ -24,6 +24,7 @@ python3 <file>.py
 | `word_colors.py` | Whole words → dictionary numbers → one color per word (32,768-word shared dictionary) | 88 pulses vs 3,960 on/off = 45× fewer; perfect @0.0025, 2/88 words wrong @0.005 |
 | `mirror.py` | Reflection ideas: bounce paths in thin vs thick fiber, mirrored check + resend, mirrored copy, combined, echo cancelling, phase, polarization | check+resend: 0 wrong for 130 vs 88 pulses (copy: 176; all combined: 198); echo cancelling: 52% → 0% wrong, 2× duplex; brightness+phase+2 polarizations: 8 correct bits/pulse @0.04 |
 | `orchestra.py` | **Full system end to end:** word dictionary → 4 dials × 4 levels (8 bits/pulse) → 44 colors at once (3.2% bleed) → mirrored checksum + resend, echo-cancelled | 3,960 → 4 pulse-times (~990×), message perfect, 0 resends @0.04 |
+| `combine.py` | **With open-source tools:** lazy run-length vs zlib, lzma, Brotli, Zstandard; best compressor + 3-bit pulses; CommPy 16-QAM check of the 4×4 pulse (needs `pip install -r ../requirements.txt`) | drawing: Brotli 11.2× vs lazy 1.8× → total **33.7× fewer pulses** (was 5.5×); text: word dictionary 3.1× (best case) vs Brotli 2.6×; misread 5.6% here vs 5.5% CommPy vs 5.5% textbook |
 
 ## Notes for reproduction
 
@@ -31,9 +32,8 @@ python3 <file>.py
 - Noise is modelled as Gaussian on the received level (amplitude) or pulse
   length (timing). The assumed level is `0.08`; change it near the top of each
   script to match a real channel.
-- `rle.py` uses a deliberately lazy fixed-16-bit run length — a real entropy
-  coder should do much better on sparse data. See the one-pager's "honest
-  limits" section.
+- `rle.py` uses a deliberately lazy fixed-16-bit run length. `combine.py`
+  measures real compressors on the same drawing: Brotli reaches 11.2×.
 
 ## The honest limits (read these first)
 
