@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "faster-wire-experiments"
+dynamic = ["version"]
+description = "Small, reproducible simulations: compression, multi-level pulses, colors, reflection tricks, a robot rule-table chip, and a superconducting loop memory model. Honest numbers and limits."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Education",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering",
+  "Topic :: System :: Networking",
+]
+
+[project.optional-dependencies]
+tools = ["numpy", "scipy", "scikit-commpy", "brotli", "zstandard"]
+
+[project.scripts]
+faster-wire = "faster_wire.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/hoffmanyiddy-coder/faster-wire-experiments"
+
+[tool.setuptools]
+packages = ["faster_wire", "faster_wire.wire", "faster_wire.robot", "faster_wire.superconducting"]
+
+[tool.setuptools.package-dir]
+"faster_wire" = "faster_wire"
+"faster_wire.wire" = "wire"
+"faster_wire.robot" = "robot"
+"faster_wire.superconducting" = "superconducting"
+
+[tool.setuptools.package-data]
+"faster_wire.wire" = ["*.md", "*.txt"]
+"faster_wire.robot" = ["*.md", "*.v", "*.mem"]
+"faster_wire.superconducting" = ["*.md"]
+
+[tool.setuptools.dynamic]
+version = {attr = "faster_wire.__version__"}

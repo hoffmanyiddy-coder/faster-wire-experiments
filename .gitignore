@@ -1,3 +1,6 @@
 sim
 __pycache__/
 *.vcd
+dist/
+build/
+*.egg-info/

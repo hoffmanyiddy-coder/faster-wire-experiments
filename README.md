@@ -4,6 +4,20 @@ Small, reproducible simulations exploring how to move data faster, plus a tiny
 rule-table "chip" for robots. Every number in this repo comes from running the
 code here, and each folder spells out its limits.
 
+## Install and run
+
+```
+pip install faster-wire-experiments
+faster-wire list            # see all experiments
+faster-wire run total       # run one
+faster-wire run all         # run every experiment that needs nothing extra
+```
+
+Two experiments compare against open-source tools (Brotli, Zstandard, CommPy):
+`pip install "faster-wire-experiments[tools]"`. The `everything` experiment
+also needs Icarus Verilog. Or clone this repo and run any script directly with
+`python3`.
+
 | Folder | What's in it |
 |---|---|
 | [`wire/`](wire/) | 16 Python scripts: compression, multi-level pulses (strength and timing), colors, whole-word dictionaries, reflection tricks (checksums, echo cancelling, phase, polarization), a full end-to-end chain, and a comparison against open-source compressors (Brotli, Zstandard) and the CommPy signal toolkit. Start with [`wire/SUMMARY.md`](wire/SUMMARY.md). |

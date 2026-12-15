@@ -1,3 +1,4 @@
+# How the safe sweet spot (best pulse under 5% misread) moves as the noise drops.
 import random, math
 random.seed(5)
 def combo(L,S,noise,n=40000):
